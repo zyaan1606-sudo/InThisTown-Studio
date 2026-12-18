@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111827"><meta name="description" content="Create short procedural 3D story animations and export videos.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>In This Town Studio</title>
+</head>
+<body>
+<header><div class="brand"><span class="brandmark">✦</span><div><b>IN THIS TOWN</b><small>3D STORY STUDIO</small></div></div><span class="local">FREE · BROWSER-BASED</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">YOUR STORY, BUILT IN 3D</p><h1>Turn a sentence<br>into a little movie.</h1><p class="sub">Write a story. Build six animated scenes. Preview it, add audio, and export a video.</p></div></section>
+<section class="workspace">
+<div class="controls">
+<label for="story">YOUR STORY</label>
+<textarea id="story" maxlength="1200" placeholder="In this town, everyone was afraid of the forest... except one curious kid."></textarea>
+<div class="row actions"><button id="build" class="primary">✦ Build my story</button><button id="random" class="secondary">Surprise me</button></div>
+<div class="sectionline"></div>
+<label>VIDEO SETTINGS</label>
+<div class="settings"><div><span>Format</span><b>Vertical 9:16</b></div><div><span>Resolution</span><b>540 × 960</b></div><div><span>Duration</span><b>30 seconds</b></div><div><span>Frame rate</span><b>30 FPS</b></div></div>
+<div class="sectionline"></div>
+<label for="voiceover">OPTIONAL VOICEOVER</label>
+<p class="hint">Upload an MP3, WAV or M4A narration file to include it in the exported video.</p>
+<input id="voiceover" type="file" accept="audio/*">
+<div class="audio-row"><label class="check"><input id="music" type="checkbox" checked> Add generated background music</label></div>
+<div class="row actions"><button id="play" class="secondary" disabled>▶ Preview</button><button id="stop" class="secondary" disabled>■ Stop</button></div>
+<button id="export" class="export" disabled>↓ Export MP4</button>
+<p class="hint" id="status" aria-live="polite">Write a story, then tap Build my story.</p>
+<div class="progress-wrap" hidden id="progressWrap"><div class="progress"><span id="progressBar"></span></div><small id="progressText">Preparing…</small></div>
+</div>
+<div class="preview-area">
+<div class="preview-top"><div><b>STORY PREVIEW</b><small id="sceneLabel">Waiting for your story</small></div><span class="live-dot">● LIVE VIEW</span></div>
+<div class="stage-wrap"><canvas id="stage" width="540" height="960"></canvas><div class="empty" id="empty"><div class="spark">✦</div><b>Your story starts here</b><span>Build a story to see its 3D world.</span></div><div class="caption" id="caption"></div></div>
+<div class="timeline" id="timeline"><div class="timeline-head"><span>SCENES</span><span>00:30</span></div><div class="scene-list" id="sceneList"><span class="scene-placeholder">Six scenes will appear here.</span></div></div>
+</div>
+</section>
+<footer>Made to run in your browser. First export may take a while on mobile. Keep this tab open while rendering.</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
